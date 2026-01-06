@@ -1,0 +1,3554 @@
+{
+  "address": "B4n2YuZaFbyRP6FfZdeH8sW6JwQ2xkPqgTBUJ5AC3NtD",
+  "metadata": {
+    "name": "dollar_dream",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Solana Jackpot Protocol - LP-Backed Daily Lottery System"
+  },
+  "instructions": [
+    {
+      "name": "claim_lp_fees",
+      "docs": [
+        "Claim LP fees"
+      ],
+      "discriminator": [
+        72,
+        86,
+        212,
+        142,
+        60,
+        38,
+        74,
+        75
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "lp_info"
+          ]
+        },
+        {
+          "name": "lp_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_token_account",
+          "docs": [
+            "LP's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "fee_vault",
+          "docs": [
+            "Fee vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_referrer_fees",
+      "docs": [
+        "Claim referrer fees"
+      ],
+      "discriminator": [
+        174,
+        198,
+        187,
+        0,
+        99,
+        225,
+        207,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "referrer_info"
+          ]
+        },
+        {
+          "name": "referrer_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  101,
+                  114,
+                  114,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer_token_account",
+          "docs": [
+            "Referrer's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "fee_vault",
+          "docs": [
+            "Fee vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "claim_winnings",
+      "docs": [
+        "Claim jackpot winnings"
+      ],
+      "discriminator": [
+        161,
+        215,
+        24,
+        59,
+        14,
+        236,
+        242,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "user_info"
+          ]
+        },
+        {
+          "name": "user_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_token_account",
+          "docs": [
+            "User's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_pool_vault",
+          "docs": [
+            "User pool vault (where jackpot funds are held)"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_pool_vault",
+          "docs": [
+            "LP pool vault (for jackpot claims)"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "distribute_lp_fees",
+      "docs": [
+        "Distribute LP fees after a round (called for each LP)"
+      ],
+      "discriminator": [
+        214,
+        162,
+        195,
+        50,
+        8,
+        4,
+        239,
+        195
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "lp_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp_info.lp",
+                "account": "LpInfo"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "distribute_lp_winnings",
+      "docs": [
+        "Distribute winnings to LP after LP pool win (called for each LP)"
+      ],
+      "discriminator": [
+        83,
+        230,
+        164,
+        25,
+        107,
+        179,
+        46,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "lp_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp_info.lp",
+                "account": "LpInfo"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "fulfill_randomness",
+      "docs": [
+        "Process VRF callback and settle the round"
+      ],
+      "discriminator": [
+        235,
+        105,
+        140,
+        46,
+        40,
+        88,
+        117,
+        2
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "randomness_account"
+        },
+        {
+          "name": "vrf_program",
+          "address": "ermAkVGKzYicKcNyNWmHnMxmWAMdDW355MMX97cEKae"
+        },
+        {
+          "name": "user_pool_vault",
+          "docs": [
+            "User pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_pool_vault",
+          "docs": [
+            "LP pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "user_count",
+          "type": "u32"
+        },
+        {
+          "name": "lp_count",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "initialize_fee_vault",
+      "docs": [
+        "Initialize the fee vault (Step 4)"
+      ],
+      "discriminator": [
+        185,
+        140,
+        228,
+        234,
+        79,
+        203,
+        252,
+        50
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint address"
+          ]
+        },
+        {
+          "name": "fee_vault",
+          "docs": [
+            "Fee vault for holding collected fees"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_lp_vault",
+      "docs": [
+        "Initialize the LP pool vault (Step 3)"
+      ],
+      "discriminator": [
+        1,
+        75,
+        191,
+        20,
+        59,
+        208,
+        144,
+        116
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint address"
+          ]
+        },
+        {
+          "name": "lp_pool_vault",
+          "docs": [
+            "LP pool vault for holding LP stakes"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_state",
+      "docs": [
+        "Initialize the jackpot protocol state (Step 1)"
+      ],
+      "discriminator": [
+        190,
+        171,
+        224,
+        219,
+        217,
+        72,
+        199,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint address"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "InitializeParams"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize_user_vault",
+      "docs": [
+        "Initialize the user pool vault (Step 2)"
+      ],
+      "discriminator": [
+        254,
+        30,
+        70,
+        19,
+        7,
+        242,
+        135,
+        245
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_mint",
+          "docs": [
+            "USDC mint address"
+          ]
+        },
+        {
+          "name": "user_pool_vault",
+          "docs": [
+            "User pool vault for holding player tickets USDC"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "lp_adjust_risk",
+      "docs": [
+        "Adjust LP risk percentage"
+      ],
+      "discriminator": [
+        10,
+        115,
+        209,
+        211,
+        138,
+        152,
+        229,
+        85
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp",
+          "signer": true,
+          "relations": [
+            "lp_info"
+          ]
+        },
+        {
+          "name": "lp_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "new_risk_percentage",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "lp_deposit",
+      "docs": [
+        "Deposit as a Liquidity Provider"
+      ],
+      "discriminator": [
+        27,
+        77,
+        210,
+        69,
+        12,
+        43,
+        148,
+        16
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "lp_token_account",
+          "docs": [
+            "LP's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_info",
+          "docs": [
+            "LP info PDA"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_pool_vault",
+          "docs": [
+            "LP pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "risk_percentage",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "lp_withdraw",
+      "docs": [
+        "Initiate or complete LP withdrawal (2-step process)"
+      ],
+      "discriminator": [
+        205,
+        206,
+        130,
+        170,
+        173,
+        51,
+        11,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "lp_info"
+          ]
+        },
+        {
+          "name": "lp_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lp"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lp_token_account",
+          "docs": [
+            "LP's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "lp_pool_vault",
+          "docs": [
+            "LP pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  112,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "pause",
+      "docs": [
+        "Pause the protocol (admin only)"
+      ],
+      "discriminator": [
+        211,
+        22,
+        221,
+        251,
+        74,
+        121,
+        193,
+        47
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "purchase_tickets",
+      "docs": [
+        "Purchase lottery tickets (without referrer)"
+      ],
+      "discriminator": [
+        146,
+        121,
+        85,
+        207,
+        182,
+        70,
+        169,
+        155
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_token_account",
+          "docs": [
+            "User's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_info",
+          "docs": [
+            "User info PDA"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_pool_vault",
+          "docs": [
+            "User pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_vault",
+          "docs": [
+            "Fee vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "purchase_tickets_with_referrer",
+      "docs": [
+        "Purchase lottery tickets with a referrer"
+      ],
+      "discriminator": [
+        186,
+        113,
+        121,
+        42,
+        82,
+        84,
+        147,
+        41
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "user",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "user_token_account",
+          "docs": [
+            "User's USDC token account"
+          ],
+          "writable": true
+        },
+        {
+          "name": "user_info",
+          "docs": [
+            "User info PDA"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user"
+              }
+            ]
+          }
+        },
+        {
+          "name": "user_pool_vault",
+          "docs": [
+            "User pool vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  112,
+                  111,
+                  111,
+                  108,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "fee_vault",
+          "docs": [
+            "Fee vault"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  102,
+                  101,
+                  101,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "referrer_info",
+          "docs": [
+            "Referrer info - must be initialized beforehand"
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  101,
+                  114,
+                  114,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer_info.referrer",
+                "account": "ReferrerInfo"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "register_referrer",
+      "docs": [
+        "Register as a referrer (creates ReferrerInfo account)"
+      ],
+      "discriminator": [
+        122,
+        229,
+        215,
+        169,
+        100,
+        145,
+        198,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "referrer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "referrer_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  101,
+                  114,
+                  114,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "referrer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "request_randomness",
+      "docs": [
+        "Request VRF randomness to determine winner"
+      ],
+      "discriminator": [
+        213,
+        5,
+        173,
+        166,
+        37,
+        236,
+        31,
+        18
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "network_state",
+          "writable": true
+        },
+        {
+          "name": "treasury",
+          "writable": true
+        },
+        {
+          "name": "randomness_account",
+          "writable": true
+        },
+        {
+          "name": "vrf_program",
+          "address": "ermAkVGKzYicKcNyNWmHnMxmWAMdDW355MMX97cEKae"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_winner",
+      "docs": [
+        "Set winner's claimable amount (internal use after fulfill_randomness)"
+      ],
+      "discriminator": [
+        207,
+        149,
+        39,
+        13,
+        31,
+        233,
+        182,
+        109
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "user_info",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  101,
+                  114,
+                  95,
+                  105,
+                  110,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "user_info.user",
+                "account": "UserInfo"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "transfer_authority",
+      "docs": [
+        "Transfer authority to new address (admin only)"
+      ],
+      "discriminator": [
+        48,
+        169,
+        76,
+        72,
+        229,
+        180,
+        55,
+        161
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "new_authority"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unpause",
+      "docs": [
+        "Unpause the protocol (admin only)"
+      ],
+      "discriminator": [
+        169,
+        144,
+        4,
+        38,
+        10,
+        141,
+        188,
+        255
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_config",
+      "docs": [
+        "Update protocol configuration (admin only)"
+      ],
+      "discriminator": [
+        29,
+        158,
+        252,
+        191,
+        10,
+        83,
+        219,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "state",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  106,
+                  97,
+                  99,
+                  107,
+                  112,
+                  111,
+                  116,
+                  95,
+                  115,
+                  116,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "params",
+          "type": {
+            "defined": {
+              "name": "UpdateConfigParams"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "JackpotState",
+      "discriminator": [
+        216,
+        96,
+        162,
+        38,
+        24,
+        10,
+        130,
+        62
+      ]
+    },
+    {
+      "name": "LpInfo",
+      "discriminator": [
+        116,
+        213,
+        2,
+        166,
+        181,
+        243,
+        254,
+        83
+      ]
+    },
+    {
+      "name": "ReferrerInfo",
+      "discriminator": [
+        203,
+        91,
+        231,
+        132,
+        39,
+        147,
+        137,
+        21
+      ]
+    },
+    {
+      "name": "UserInfo",
+      "discriminator": [
+        83,
+        134,
+        200,
+        56,
+        144,
+        56,
+        10,
+        62
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AuthorityTransferred",
+      "discriminator": [
+        245,
+        109,
+        179,
+        54,
+        135,
+        92,
+        22,
+        64
+      ]
+    },
+    {
+      "name": "ConfigUpdated",
+      "discriminator": [
+        40,
+        241,
+        230,
+        122,
+        11,
+        19,
+        198,
+        194
+      ]
+    },
+    {
+      "name": "LpDeposited",
+      "discriminator": [
+        85,
+        211,
+        184,
+        159,
+        176,
+        224,
+        28,
+        72
+      ]
+    },
+    {
+      "name": "LpFeesClaimed",
+      "discriminator": [
+        106,
+        76,
+        240,
+        18,
+        233,
+        91,
+        163,
+        215
+      ]
+    },
+    {
+      "name": "LpRiskAdjusted",
+      "discriminator": [
+        22,
+        227,
+        156,
+        101,
+        69,
+        233,
+        127,
+        84
+      ]
+    },
+    {
+      "name": "LpRiskAdjustmentPending",
+      "discriminator": [
+        255,
+        75,
+        44,
+        42,
+        16,
+        85,
+        83,
+        116
+      ]
+    },
+    {
+      "name": "ProtocolInitialized",
+      "discriminator": [
+        173,
+        122,
+        168,
+        254,
+        9,
+        118,
+        76,
+        132
+      ]
+    },
+    {
+      "name": "ProtocolPaused",
+      "discriminator": [
+        35,
+        111,
+        245,
+        138,
+        237,
+        199,
+        79,
+        223
+      ]
+    },
+    {
+      "name": "ProtocolUnpaused",
+      "discriminator": [
+        248,
+        204,
+        112,
+        239,
+        72,
+        67,
+        127,
+        216
+      ]
+    },
+    {
+      "name": "RandomnessRequested",
+      "discriminator": [
+        10,
+        64,
+        183,
+        29,
+        104,
+        63,
+        90,
+        149
+      ]
+    },
+    {
+      "name": "ReferrerFeesClaimed",
+      "discriminator": [
+        140,
+        72,
+        247,
+        141,
+        166,
+        9,
+        114,
+        36
+      ]
+    },
+    {
+      "name": "ReferrerRegistered",
+      "discriminator": [
+        106,
+        198,
+        28,
+        51,
+        115,
+        46,
+        57,
+        3
+      ]
+    },
+    {
+      "name": "RoundCompleted",
+      "discriminator": [
+        65,
+        194,
+        3,
+        183,
+        49,
+        1,
+        215,
+        5
+      ]
+    },
+    {
+      "name": "RoundSkipped",
+      "discriminator": [
+        223,
+        119,
+        81,
+        205,
+        3,
+        255,
+        192,
+        249
+      ]
+    },
+    {
+      "name": "TicketsPurchased",
+      "discriminator": [
+        185,
+        114,
+        111,
+        225,
+        124,
+        92,
+        18,
+        143
+      ]
+    },
+    {
+      "name": "WinnerSet",
+      "discriminator": [
+        126,
+        40,
+        173,
+        69,
+        22,
+        114,
+        226,
+        237
+      ]
+    },
+    {
+      "name": "WinningsClaimed",
+      "discriminator": [
+        187,
+        184,
+        29,
+        196,
+        54,
+        117,
+        70,
+        150
+      ]
+    },
+    {
+      "name": "WithdrawalCompleted",
+      "discriminator": [
+        190,
+        43,
+        125,
+        91,
+        115,
+        50,
+        166,
+        172
+      ]
+    },
+    {
+      "name": "WithdrawalInitiated",
+      "discriminator": [
+        7,
+        15,
+        85,
+        106,
+        238,
+        220,
+        97,
+        161
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ProtocolPaused",
+      "msg": "Protocol is paused"
+    },
+    {
+      "code": 6001,
+      "name": "DrawingInProgress",
+      "msg": "Drawing in progress"
+    },
+    {
+      "code": 6002,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6003,
+      "name": "MathUnderflow",
+      "msg": "Math underflow"
+    },
+    {
+      "code": 6004,
+      "name": "Unauthorized",
+      "msg": "Unauthorized"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidLpOwner",
+      "msg": "Invalid LP owner"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidUserOwner",
+      "msg": "Invalid user owner"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidAmount",
+      "msg": "Invalid amount"
+    },
+    {
+      "code": 6008,
+      "name": "AmountNotMultiple",
+      "msg": "Amount must be multiple of ticket price"
+    },
+    {
+      "code": 6009,
+      "name": "InsufficientFunds",
+      "msg": "Insufficient funds"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidRiskPercentage",
+      "msg": "Risk percentage must be 1-100"
+    },
+    {
+      "code": 6011,
+      "name": "BelowMinDeposit",
+      "msg": "Deposit below minimum"
+    },
+    {
+      "code": 6012,
+      "name": "LpPoolCapExceeded",
+      "msg": "LP pool cap exceeded"
+    },
+    {
+      "code": 6013,
+      "name": "MaxLpCountReached",
+      "msg": "Max LP count reached"
+    },
+    {
+      "code": 6014,
+      "name": "SelfReferral",
+      "msg": "Cannot self-refer"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidVrfProgram",
+      "msg": "Invalid VRF program"
+    },
+    {
+      "code": 6016,
+      "name": "RandomnessNotFulfilled",
+      "msg": "Randomness not fulfilled"
+    },
+    {
+      "code": 6017,
+      "name": "NotInDrawingState",
+      "msg": "Not in drawing state"
+    },
+    {
+      "code": 6018,
+      "name": "RoundNotComplete",
+      "msg": "Round not complete"
+    },
+    {
+      "code": 6019,
+      "name": "VrfStillPending",
+      "msg": "VRF request still pending"
+    },
+    {
+      "code": 6020,
+      "name": "StakeStillActive",
+      "msg": "Stake still active"
+    },
+    {
+      "code": 6021,
+      "name": "NothingToClaim",
+      "msg": "Nothing to claim"
+    },
+    {
+      "code": 6022,
+      "name": "WithdrawalNotInitiated",
+      "msg": "Withdrawal not initiated"
+    },
+    {
+      "code": 6023,
+      "name": "InvalidMint",
+      "msg": "Invalid mint"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidOwner",
+      "msg": "Invalid owner"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidVault",
+      "msg": "Invalid vault"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidTokenProgram",
+      "msg": "Invalid token program"
+    },
+    {
+      "code": 6027,
+      "name": "InvalidAccountType",
+      "msg": "Invalid account type"
+    },
+    {
+      "code": 6028,
+      "name": "DuplicateAccounts",
+      "msg": "Duplicate accounts"
+    },
+    {
+      "code": 6029,
+      "name": "RoundMismatch",
+      "msg": "Round mismatch - tickets from previous round"
+    },
+    {
+      "code": 6030,
+      "name": "AlreadyInitialized",
+      "msg": "Already initialized"
+    }
+  ],
+  "types": [
+    {
+      "name": "AuthorityTransferred",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "ticket_price",
+            "type": "u64"
+          },
+          {
+            "name": "lp_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "referrer_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "round_duration",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ticket_price",
+            "docs": [
+              "Price per ticket in USDC lamports (1_000_000 = 1 USDC)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_fee_bps",
+            "docs": [
+              "LP fee in basis points (default: 2000 = 20%)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "referrer_fee_bps",
+            "docs": [
+              "Referrer fee in basis points (default: 1000 = 10%)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "protocol_fee_bps",
+            "docs": [
+              "Protocol fee in basis points"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "round_duration",
+            "docs": [
+              "Round duration in seconds (default: 86400 = 24 hours)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "max_lp_count",
+            "docs": [
+              "Maximum number of LPs"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "lp_pool_cap",
+            "docs": [
+              "LP pool cap in USDC lamports"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_lp_deposit",
+            "docs": [
+              "Minimum LP deposit in USDC lamports (default: 250_000_000 = 250 USDC)"
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "JackpotState",
+      "docs": [
+        "Global state account storing all protocol-wide configuration and round state",
+        "Seeds: [\"jackpot_state\"]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Admin authority"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "docs": [
+              "USDC token mint"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "user_pool_vault",
+            "docs": [
+              "PDA holding user USDC"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lp_pool_vault",
+            "docs": [
+              "PDA holding LP USDC"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_vault",
+            "docs": [
+              "PDA holding collected fees"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "user_pool_total",
+            "docs": [
+              "Total net user entries"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_pool_total",
+            "docs": [
+              "Total LP stake in range"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_fees_total",
+            "docs": [
+              "Accumulated LP fees this round"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "referrer_fees_total",
+            "docs": [
+              "Accumulated referrer fees"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "ticket_price",
+            "docs": [
+              "Price per ticket (1_000_000 = 1 USDC)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lp_fee_bps",
+            "docs": [
+              "LP fee percentage (default: 2000 = 20%)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "referrer_fee_bps",
+            "docs": [
+              "Referrer fee percentage (default: 1000 = 10%)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "protocol_fee_bps",
+            "docs": [
+              "Protocol fee (only if LP fees > threshold)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "_padding",
+            "docs": [
+              "Padding for alignment"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "round_duration",
+            "docs": [
+              "Seconds between drawings (default: 86400)"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "last_jackpot_timestamp",
+            "docs": [
+              "Unix timestamp of last drawing"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "current_round",
+            "docs": [
+              "Monotonically increasing round number"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_lp_count",
+            "docs": [
+              "Max number of LPs (gas limit protection)"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "current_lp_count",
+            "docs": [
+              "Current number of active LPs"
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "lp_pool_cap",
+            "docs": [
+              "Max total LP stake"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_lp_deposit",
+            "docs": [
+              "Minimum LP deposit (250 USDC default = 250_000_000)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "vrf_account",
+            "docs": [
+              "VRF account for randomness requests"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_randomness",
+            "docs": [
+              "Pending random value (32 bytes, all zeros if not pending)"
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "has_pending_randomness",
+            "docs": [
+              "Whether randomness is pending"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_drawing",
+            "docs": [
+              "True during VRF request/callback"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_paused",
+            "docs": [
+              "Emergency pause flag"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "total_jackpots_paid",
+            "docs": [
+              "Lifetime jackpots paid"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_tickets_sold",
+            "docs": [
+              "Lifetime tickets sold"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump seed"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpDeposited",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "risk_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "total_stake",
+            "type": "u64"
+          },
+          {
+            "name": "round",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpFeesClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpInfo",
+      "docs": [
+        "Per-LP PDA tracking deposits and risk exposure",
+        "Seeds: [\"lp_info\", lp_pubkey.as_ref()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "docs": [
+              "LP's wallet address"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "principal",
+            "docs": [
+              "Total deposited USDC"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "stake",
+            "docs": [
+              "Current stake in range (principal * risk%)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "risk_percentage",
+            "docs": [
+              "1-100, percentage of principal at risk"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "pending_risk_percentage",
+            "docs": [
+              "For next round (if adjustment requested)"
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "fees_claimable",
+            "docs": [
+              "LP fees available to claim"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "winnings_pending",
+            "docs": [
+              "From round wins, added to principal"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "deposit_round",
+            "docs": [
+              "Round when deposit occurred"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "is_active",
+            "docs": [
+              "Position is active"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "is_withdrawing",
+            "docs": [
+              "Withdrawal requested (2-step process)"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "lifetime_fees_earned",
+            "docs": [
+              "Total fees ever earned"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lifetime_winnings",
+            "docs": [
+              "Total winnings from LP wins"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump seed"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpRiskAdjusted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_risk",
+            "type": "u8"
+          },
+          {
+            "name": "new_risk",
+            "type": "u8"
+          },
+          {
+            "name": "new_stake",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LpRiskAdjustmentPending",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "current_risk",
+            "type": "u8"
+          },
+          {
+            "name": "pending_risk",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "ticket_price",
+            "type": "u64"
+          },
+          {
+            "name": "round_duration",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolPaused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtocolUnpaused",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RandomnessRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "user_pool",
+            "type": "u64"
+          },
+          {
+            "name": "lp_pool",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferrerFeesClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferrerInfo",
+      "docs": [
+        "Per-referrer PDA tracking referral fees",
+        "Seeds: [\"referrer_info\", referrer_pubkey.as_ref()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "referrer",
+            "docs": [
+              "Referrer's wallet address"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "fees_claimable",
+            "docs": [
+              "Fees available to claim"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lifetime_fees",
+            "docs": [
+              "Total fees ever earned"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lifetime_referrals",
+            "docs": [
+              "Count of tickets referred"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump seed"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ReferrerRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "referrer",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "outcome",
+            "type": "string"
+          },
+          {
+            "name": "winner",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "jackpot_amount",
+            "type": "u64"
+          },
+          {
+            "name": "user_pool_total",
+            "type": "u64"
+          },
+          {
+            "name": "lp_pool_total",
+            "type": "u64"
+          },
+          {
+            "name": "winning_ticket",
+            "type": "u64"
+          },
+          {
+            "name": "randomness",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoundSkipped",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "reason",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TicketsPurchased",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "tickets",
+            "type": "u64"
+          },
+          {
+            "name": "round",
+            "type": "u64"
+          },
+          {
+            "name": "referrer",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "UpdateConfigParams",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "ticket_price",
+            "docs": [
+              "New ticket price (None to keep current)"
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "lp_fee_bps",
+            "docs": [
+              "New LP fee in basis points (None to keep current)"
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "referrer_fee_bps",
+            "docs": [
+              "New referrer fee in basis points (None to keep current)"
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "protocol_fee_bps",
+            "docs": [
+              "New protocol fee in basis points (None to keep current)"
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "round_duration",
+            "docs": [
+              "New round duration in seconds (None to keep current)"
+            ],
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "max_lp_count",
+            "docs": [
+              "New max LP count (None to keep current)"
+            ],
+            "type": {
+              "option": "u16"
+            }
+          },
+          {
+            "name": "lp_pool_cap",
+            "docs": [
+              "New LP pool cap (None to keep current)"
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "min_lp_deposit",
+            "docs": [
+              "New minimum LP deposit (None to keep current)"
+            ],
+            "type": {
+              "option": "u64"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "UserInfo",
+      "docs": [
+        "Per-user PDA tracking ticket purchases and winnings",
+        "Seeds: [\"user_info\", user_pubkey.as_ref()]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "docs": [
+              "User's wallet address"
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "tickets_purchased_bps",
+            "docs": [
+              "Tickets * 10000 (for precision)"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "winnings_claimable",
+            "docs": [
+              "USDC winnings available to claim"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "current_round",
+            "docs": [
+              "Round these tickets belong to"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lifetime_tickets",
+            "docs": [
+              "Total tickets ever purchased"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "lifetime_winnings",
+            "docs": [
+              "Total winnings ever claimed"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "is_active",
+            "docs": [
+              "Has tickets in current round"
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "PDA bump seed"
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WinnerSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "winner",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "round",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WinningsClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalCompleted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "principal_withdrawn",
+            "type": "u64"
+          },
+          {
+            "name": "winnings_withdrawn",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalInitiated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lp",
+            "type": "pubkey"
+          },
+          {
+            "name": "principal",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

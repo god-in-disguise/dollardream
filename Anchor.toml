@@ -1,0 +1,22 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.localnet]
+dollar_dream = "B4n2YuZaFbyRP6FfZdeH8sW6JwQ2xkPqgTBUJ5AC3NtD"
+
+[programs.devnet]
+dollar_dream = "B4n2YuZaFbyRP6FfZdeH8sW6JwQ2xkPqgTBUJ5AC3NtD"
+
+[programs.mainnet]
+dollar_dream = "B4n2YuZaFbyRP6FfZdeH8sW6JwQ2xkPqgTBUJ5AC3NtD"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "Localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
